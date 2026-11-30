@@ -19,14 +19,29 @@ export interface SkillCategory {
   skills: string[];
 }
 
-export interface Achievement {
+export interface ExperienceItem {
   id: string;
+  company: string;
+  project: string;
+  role: string;
+  location: string;
   period: string;
-  category: string;
+  metrics: { label: string; value: string }[];
+  responsibilities: string[];
+}
+
+export interface AchievementItem {
+  id: string;
   title: string;
   subtitle: string;
   description: string;
-  highlights: string[];
+  period?: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
 }
 
 export const PROFILE = {
@@ -37,7 +52,7 @@ export const PROFILE = {
   heroDescription:
     "I'm a Computer Science Engineering student interested in AI systems, full-stack development and building useful products.",
   availabilityLine:
-    "Hyderabad, India · B.Tech CSE '27 · Open to opportunities & collaborations",
+    "Hyderabad, India · B.Tech CSE '27 · Available for Internships & Full-Time Opportunities",
   email: "prabhusatwika25@gmail.com",
   phone: "+91 8639499596",
   phoneDigits: "918639499596",
@@ -46,6 +61,7 @@ export const PROFILE = {
   githubUsername: "prabhusatwika",
   linkedinUrl:
     "https://www.linkedin.com/in/prabhu-satwika-machavarapu25",
+  resumePath: "/resume.pdf",
   education: {
     degree: "B.Tech Computer Science Engineering",
     institution: "Malla Reddy College of Engineering and Technology",
@@ -55,11 +71,33 @@ export const PROFILE = {
   },
   aboutParagraphs: [
     "I'm a Computer Science Engineering student passionate about building intelligent software products and exploring the intersection of artificial intelligence and full-stack engineering.",
-    "My experience spans AI-powered applications, retrieval-augmented generation, LLM integrations, backend engineering and modern frontend development.",
+    "My experience spans production frontend engineering during my internship at Advertyzement, retrieval-augmented generation systems, LLM integrations, backend APIs, and modern web development.",
     "I enjoy taking complex engineering problems, breaking them into manageable components and transforming ideas into functional products.",
     "I believe in learning by building, experimenting with emerging technologies and creating software that delivers real value.",
   ],
 } as const;
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: "advertyzement",
+    company: "Advertyzement",
+    project: "Truflect Project",
+    role: "Frontend Developer Intern",
+    location: "Bangalore, India",
+    period: "May 2025 – August 2025",
+    metrics: [
+      { label: "Frontend Defects Reduced", value: "~30%" },
+      { label: "Performance Improvement", value: "~20%" },
+    ],
+    responsibilities: [
+      "Developed and maintained production-ready React.js features for a live SaaS application using reusable component-based architecture.",
+      "Integrated frontend modules with RESTful APIs to retrieve, display and manage application data.",
+      "Collaborated with backend engineers, UI/UX designers and product managers in an Agile environment.",
+      "Debugged production issues and optimized React component rendering, reducing frontend defects by approximately 30% and improving application performance by approximately 20%.",
+      "Participated in Git-based development workflows, peer code reviews and feature testing.",
+    ],
+  },
+];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
@@ -69,6 +107,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "LLMs",
       "RAG",
       "Embeddings",
+      "Sentence Transformers",
       "Vector Search",
       "Hybrid Search",
       "BM25",
@@ -86,7 +125,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       "JavaScript",
       "TypeScript",
-      "React",
+      "React.js",
       "Next.js 15",
       "Tailwind CSS",
       "HTML",
@@ -115,31 +154,32 @@ export const FEATURED_PROJECTS: Project[] = [
   {
     id: "git-analyzer",
     number: "01",
-    title: "Git-Analyzer",
-    subtitle: "Final-Year Project · AI Repository Intelligence",
+    title: "Git-Analyzer — AI-Powered Repository Intelligence Platform",
+    subtitle: "Featured Final-Year Project · AI Repository Intelligence",
     isFlagship: true,
     description:
-      "An AI-powered GitHub repository intelligence platform that parses codebases, indexes semantic and lexical representations, and answers natural-language questions grounded in repository context.",
+      "An AI-powered platform that analyzes GitHub repositories and allows developers to understand, explore and query their codebases using natural language.",
     challenges:
-      "Standard dense-only retrieval often misses exact symbol names and file identifiers in source code. Combining BAAI/bge-small-en-v1.5 dense embeddings with BM25 lexical search via Reciprocal Rank Fusion and Cross-Encoder reranking ensures both conceptual and exact-match precision before synthesis with Llama 3.2.",
+      "Codebases combine conceptual semantics with exact symbol names and file paths. Combining dense vector search via ChromaDB and Sentence Transformers with BM25 lexical retrieval through Reciprocal Rank Fusion ensures grounded retrieval with source-file attribution before LLM synthesis.",
     techStack: [
-      "Next.js 15",
-      "TypeScript",
-      "Tailwind CSS",
       "Python",
       "FastAPI",
+      "Next.js 15",
+      "TypeScript",
       "ChromaDB",
+      "Sentence Transformers",
       "PostgreSQL",
-      "BAAI/bge-small-en-v1.5",
       "Ollama",
-      "Llama 3.2",
     ],
     features: [
-      "Public GitHub repository parsing & intelligent code chunking",
-      "Dense vector search (ChromaDB + BAAI/bge-small-en-v1.5 embeddings)",
-      "BM25 keyword retrieval & Hybrid Search",
-      "Reciprocal Rank Fusion (RRF) & Cross-Encoder reranking assessment",
-      "Local LLM inference via Ollama and Llama 3.2",
+      "Automatically clones, parses, chunks and indexes GitHub repositories",
+      "Generates embeddings and stores them for semantic retrieval",
+      "Uses ChromaDB for vector-based code search",
+      "Implements hybrid retrieval using dense vector search and BM25",
+      "Uses Reciprocal Rank Fusion to combine search results",
+      "Includes a retrieval-augmented generation (RAG) pipeline for repository-grounded answers",
+      "Provides source-file attribution for generated answers",
+      "Uses FastAPI for backend processing and Next.js for the frontend",
     ],
     githubUrl: "https://github.com/prabhusatwika/Git-Analyzer",
     visualType: "git-analyzer",
@@ -219,44 +259,58 @@ export const FEATURED_PROJECTS: Project[] = [
   },
 ];
 
-export const ACHIEVEMENTS: Achievement[] = [
+export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    id: "ai-engineering",
-    period: "2024 — Present",
-    category: "AI Engineering",
-    title: "AI-Powered Systems & Hybrid RAG Architecture",
-    subtitle: "Retrieval-Augmented Generation & Local LLM Tooling",
+    id: "sih-2025",
+    title: "Smart India Hackathon (SIH) 2025",
+    subtitle: "Team Participant",
+    period: "2025",
     description:
-      "Designing and building end-to-end intelligent systems focused on codebase understanding, hybrid search (dense vector + BM25 + RRF + cross-encoder reranking), and predictive analytics.",
-    highlights: [
-      "BAAI/bge-small-en-v1.5 & ChromaDB",
-      "Ollama & Llama 3.2 Inference",
-      "FastAPI & Scikit-learn",
-    ],
+      "Participated in a team to develop an innovative solution for a real-world problem.",
   },
   {
-    id: "fullstack-development",
-    period: "2024 — Present",
-    category: "Full-Stack Engineering",
-    title: "Modern Web & Cross-Platform Product Development",
-    subtitle: "Next.js 15, TypeScript, Convex & React Native",
+    id: "advertyzement-delivery",
+    title: "Advertyzement Internship",
+    subtitle: "Truflect Project · Production SaaS Delivery",
+    period: "May 2025 – Aug 2025",
     description:
-      "Building complete software products from system architecture to responsive interfaces—spanning visual node-based workflow builders, financial dashboards, and mobile apps.",
-    highlights: [
-      "Next.js 15 & TypeScript",
-      "React Flow & Convex",
-      "React Native & Firebase",
-    ],
+      "Successfully delivered production-ready React.js features, REST API integrations, and rendering optimizations during the internship.",
   },
   {
-    id: "academic-foundation",
-    period: "2023 — 2027",
-    category: "Academic Foundation",
-    title: "B.Tech in Computer Science and Engineering",
-    subtitle: "Malla Reddy College of Engineering and Technology · JNTU Hyderabad",
+    id: "codeui-coordinator",
+    title: "CodeUI Event Coordinator",
+    subtitle: "Malla Reddy College of Engineering and Technology",
+    period: "Campus Leadership",
     description:
-      "Maintaining a 9.10 CGPA while applying core computer science fundamentals—data structures, algorithms, databases, and systems engineering—to real-world software builds.",
-    highlights: ["CGPA 9.10", "Expected Graduation: 2027", "Hyderabad, India"],
+      "Coordinated the CodeUI technical event, organizing student participation and UI/engineering activities.",
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: "azure-dp900",
+    title: "Microsoft Certified: Azure Data Fundamentals (DP-900)",
+    issuer: "Microsoft",
+  },
+  {
+    id: "dsa",
+    title: "Data Structures & Algorithms",
+    issuer: "Infosys Springboard",
+  },
+  {
+    id: "dbms",
+    title: "Database Management Systems",
+    issuer: "Infosys Springboard",
+  },
+  {
+    id: "sql",
+    title: "SQL Developer",
+    issuer: "Infosys Springboard",
+  },
+  {
+    id: "java",
+    title: "Java Programming Fundamentals",
+    issuer: "Infosys Springboard",
   },
 ];
 

@@ -1,7 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Download,
+  Github,
+} from "lucide-react";
 import { FEATURED_PROJECTS, PROFILE } from "@/data/portfolio";
 
 export function HeroSection() {
@@ -59,18 +65,26 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.24 }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-wrap items-center gap-3.5"
           >
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-md bg-[#191919] px-6 py-3 text-sm font-medium text-[#F7F6F2] transition-colors duration-200 hover:bg-[#A85D43]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#191919] px-5 py-3 text-sm font-medium text-[#F7F6F2] transition-colors duration-200 hover:bg-[#A85D43]"
             >
               <span>Explore My Work</span>
               <ArrowDownRight className="h-4 w-4" />
             </a>
             <a
+              href={PROFILE.resumePath}
+              download="Machavarapu_Prabhu_Satwika_Resume.pdf"
+              className="inline-flex items-center gap-2 rounded-md border border-[#191919] bg-white px-5 py-3 text-sm font-medium text-[#191919] transition-colors duration-200 hover:border-[#A85D43] hover:text-[#A85D43]"
+            >
+              <Download className="h-4 w-4" />
+              <span>Download Resume</span>
+            </a>
+            <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-md border border-[#E5E2DC] bg-white px-6 py-3 text-sm font-medium text-[#191919] transition-colors duration-200 hover:border-[#191919]"
+              className="inline-flex items-center gap-2 rounded-md border border-[#E5E2DC] bg-white px-5 py-3 text-sm font-medium text-[#191919] transition-colors duration-200 hover:border-[#191919]"
             >
               <span>Get In Touch</span>
               <ArrowRight className="h-4 w-4 text-[#737373]" />
@@ -104,14 +118,14 @@ export function HeroSection() {
           </div>
 
           <h2 className="mt-4 font-display text-xl font-bold text-[#191919]">
-            {flagship.title}
+            Git-Analyzer
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#737373]">
             {flagship.description}
           </p>
 
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {["Next.js 15", "FastAPI", "ChromaDB", "BM25", "Ollama"].map(
+            {["Python", "FastAPI", "Next.js 15", "ChromaDB", "Ollama"].map(
               (tech) => (
                 <span
                   key={tech}

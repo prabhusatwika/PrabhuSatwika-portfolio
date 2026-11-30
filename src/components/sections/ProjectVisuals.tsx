@@ -18,24 +18,24 @@ const RAG_STAGES = [
     step: "02",
     label: "Dense Vector + BM25 Retrieval",
     detail:
-      "Combines BAAI/bge-small-en-v1.5 embeddings in ChromaDB with lexical BM25 keyword search.",
-    stack: "ChromaDB · BGE · BM25",
+      "Combines Sentence Transformers embeddings in ChromaDB with lexical BM25 keyword search.",
+    stack: "ChromaDB · BM25",
   },
   {
     id: "rerank",
     step: "03",
-    label: "RRF & Cross-Encoder Reranking",
+    label: "Reciprocal Rank Fusion",
     detail:
-      "Merges candidate rankings via Reciprocal Rank Fusion and scores precision with a Cross-Encoder.",
-    stack: "RRF · Cross-Encoder",
+      "Combines dense and lexical search rankings via Reciprocal Rank Fusion for high-precision context.",
+    stack: "RRF · Hybrid Search",
   },
   {
     id: "generate",
     step: "04",
-    label: "Local LLM Synthesis",
+    label: "RAG & Source Attribution",
     detail:
-      "Generates grounded, repository-aware answers using Llama 3.2 served locally via Ollama.",
-    stack: "Ollama · Llama 3.2",
+      "Generates repository-grounded answers via Ollama with source-file attribution.",
+    stack: "Ollama · FastAPI",
   },
 ];
 

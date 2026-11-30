@@ -34,10 +34,10 @@ export function ProjectsSection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          index="02"
+          index="03"
           label="Selected Projects"
           title="Software systems built from architecture to interface."
-          description="Highlighting my final-year project Git-Analyzer alongside full-stack AI, financial analytics, and cross-platform mobile builds."
+          description="Featuring my final-year project Git-Analyzer alongside full-stack AI, financial analytics, and cross-platform mobile builds."
         />
 
         {/* PROJECT 01: FLAGSHIP GIT-ANALYZER */}

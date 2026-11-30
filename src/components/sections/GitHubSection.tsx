@@ -60,7 +60,7 @@ export function GitHubSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <SectionHeading
-            index="05"
+            index="06"
             label="Open Source"
             title="Public GitHub repositories."
             description="Fetched directly from GitHub's official REST API."

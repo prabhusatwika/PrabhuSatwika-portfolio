@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Download,
   Mail,
   MessageSquare,
   Phone,
@@ -77,11 +78,48 @@ export function ContactSection() {
     <section id="contact" className="bg-[#F7F6F2] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          index="06"
+          index="07"
           label="Contact"
-          title="Let's build something meaningful."
-          description="Interested in AI engineering, full-stack development and solving challenging technical problems. Always open to interesting collaborations and opportunities."
+          title="Available for Internships & Full-Time Opportunities"
+          description="I'm open to opportunities where I can contribute to real-world software engineering and AI projects, collaborate with talented teams, and continue growing as an engineer."
         />
+
+        {/* Quick Action Strip */}
+        <div className="mb-10 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${contactEmail}`}
+            className="inline-flex items-center gap-2 rounded-md bg-[#191919] px-5 py-3 text-sm font-medium text-[#F7F6F2] transition-colors hover:bg-[#A85D43]"
+          >
+            <Mail className="h-4 w-4" />
+            <span>Email Me</span>
+          </a>
+          <a
+            href={PROFILE.resumePath}
+            download="Machavarapu_Prabhu_Satwika_Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-md border border-[#191919] bg-white px-5 py-3 text-sm font-medium text-[#191919] transition-colors hover:border-[#A85D43] hover:text-[#A85D43]"
+          >
+            <Download className="h-4 w-4" />
+            <span>Download Resume</span>
+          </a>
+          <a
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-md border border-[#E5E2DC] bg-white px-5 py-3 text-sm font-medium text-[#191919] transition-colors hover:border-[#191919]"
+          >
+            <span>LinkedIn</span>
+            <ArrowUpRight className="h-4 w-4 text-[#737373]" />
+          </a>
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-md border border-[#E5E2DC] bg-white px-5 py-3 text-sm font-medium text-[#191919] transition-colors hover:border-[#191919]"
+          >
+            <span>GitHub</span>
+            <ArrowUpRight className="h-4 w-4 text-[#737373]" />
+          </a>
+        </div>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="space-y-6 lg:col-span-5">
@@ -154,33 +192,6 @@ export function ContactSection() {
                 >
                   <MessageSquare className="h-3.5 w-3.5 text-[#A85D43]" />
                   <span>WhatsApp</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Profiles */}
-            <div className="rounded-lg border border-[#E5E2DC] bg-white p-6">
-              <p className="font-mono text-xs uppercase tracking-wider text-[#737373]">
-                Profiles
-              </p>
-              <div className="mt-3 divide-y divide-[#E5E2DC]">
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-2.5 text-sm font-medium text-[#191919] transition-colors hover:text-[#A85D43]"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#737373]" />
-                </a>
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-2.5 text-sm font-medium text-[#191919] transition-colors hover:text-[#A85D43]"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#737373]" />
                 </a>
               </div>
             </div>

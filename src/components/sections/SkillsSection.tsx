@@ -12,7 +12,7 @@ export function SkillsSection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          index="03"
+          index="04"
           label="Skills"
           title="Technologies and engineering tools."
           description="Organized across AI/ML systems, frontend interfaces, backend services, databases, and developer tooling."
